@@ -12,7 +12,12 @@ public class HibernateUtil {
             return new Configuration()
                     .configure("hibernate.cfg.xml")
                     .addAnnotatedClass(Producto.class)
+                    .addAnnotatedClass(TipoPiel.class)
+                    .addAnnotatedClass(IngredienteActivo.class)
+                    .addAnnotatedClass(RutinaCuidado.class)
+                    .addAnnotatedClass(ResenaCliente.class)
                     .buildSessionFactory();
+
         } catch (Throwable ex) {
             System.err.println("Error al crear SessionFactory: " + ex);
             throw new ExceptionInInitializerError(ex);
